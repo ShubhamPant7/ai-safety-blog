@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
 NAME = "Open Questions"
-INTRO = "Two friends writing about AI safety, the research we’re reading, and where we disagree."
+INTRO = "We’re two friends who read the same AI papers and disagree about how worried to be."
 
 
 def markdown(body):

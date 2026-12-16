@@ -47,7 +47,12 @@ body:has(.hero) :is(header, footer, .label, .row), .hero div {
 
 h1, h3, p { margin: 0 }
 h1 { font: normal clamp(72px, 8.7vw, 118px)/.91 Georgia, serif; letter-spacing: -.065em }
-.hero p { max-width: 390px; margin-top: 26px; font: 21px/1.45 Georgia, serif }
+.hero p {
+  max-width: 440px;
+  margin-top: 18px;
+  font: 21px/1.35 Georgia, serif;
+  text-wrap: balance;
+}
 canvas { display: block; width: 100%; pointer-events: none }
 .label, time, small, footer {
   font: 13px/1.5 'Courier New', monospace;
@@ -92,7 +97,7 @@ article > a { font: 15px Arial }
   .hero { flex: 1; padding: 3vh 0 clamp(86px, 13vh, 160px) }
   .hero div { padding-right: min(46%, 584px) }
   .hero h1 { font-size: min(8.7vw, 12vh, 118px) }
-  .hero p { margin-top: min(2vh, 26px); font-size: clamp(17px, 2.45vh, 21px) }
+  .hero p { margin-top: min(2vh, 26px); font-size: clamp(20px, 2.85vh, 25px) }
   .hero canvas { position: absolute; inset: 0; height: 100% }
   .row { padding-block: clamp(9px, 1.9vh, 26px) }
   body:has(.hero) footer { padding-block: clamp(10px, 2vh, 44px) }
@@ -104,7 +109,6 @@ article > a { font: 15px Arial }
   i, i::after { width: 18px; height: 18px }
   .hero { display: block; padding-top: 38px }
   h1 { font-size: min(18vw, 92px) }
-  .hero p { font-size: 19px; margin-top: 18px }
   canvas { height: min(58vw, 310px); margin-top: 10px }
   .row { grid-template-columns: auto 1fr auto; gap: 10px 16px; padding: 20px 0 }
   h3 { grid-area: 2 / 1 / 3 / 3 }
