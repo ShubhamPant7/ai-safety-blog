@@ -1,4 +1,5 @@
 """Build the journal with Python 3.9+ or serve it locally with --serve."""
+from functools import partial
 from html import escape
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -38,13 +39,29 @@ def page(title, content, active="Essays"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · {escape(NAME)}</title>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a class="brand" href="index.html"><i></i>{escape(NAME)}</a><nav>{nav}</nav></header>
+<header><a class="brand" href="index.html"><i></i>{escape(NAME)}</a><nav>{nav}
+<button id="theme" aria-label="Dark mode" aria-pressed="false"><span aria-hidden="true"></span></button>
+</nav></header>
 <main>{content}</main>
 <footer>{escape(NAME)}<a href="#">Back to top ↑</a></footer>
 </body></html>"""
+
+
+def profile(slug):
+    source = (ROOT / "authors" / f"{slug}.md").read_text(encoding="utf8")
+    heading, bio = source.split("\n", 1)
+    name = escape(heading.removeprefix("# "))
+    portrait = '<div class="placeholder" aria-hidden="true"></div>'
+    for extension in ("jpg", "jpeg", "png", "webp"):
+        photo = f"{slug}.{extension}"
+        if (ROOT / "assets" / photo).is_file():
+            portrait = f'<img src="{photo}" width="600" height="400" alt="{name}">'
+            break
+    return f'<section>{portrait}<h3>{name}</h3>{"".join(markdown(bio))}</section>'
 
 
 def build():
@@ -75,7 +92,10 @@ def build():
     <h2 class="label">Latest essays</h2>{''.join(rows)}
     <script src="landscape.js"></script>""")
     about = (ROOT / "about.md").read_text(encoding="utf8")
-    pages["about.html"] = page("About", f'<article><h1>About us</h1>{"".join(markdown(about))}</article>', "About")
+    pages["about.html"] = page("About", f"""
+    <section class="intro"><h1>About us</h1><div>{"".join(markdown(about))}</div></section>
+    <h2 class="label">The authors</h2>
+    <div class="profiles">{profile("shubham")}{profile("aditya")}</div>""", "About")
     for filename, html in pages.items():
         (OUT / filename).write_text(html, encoding="utf8")
     for old in OUT.glob("*.html"):
@@ -92,6 +112,7 @@ class Preview(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     build()
     if "--serve" in sys.argv:
-        with HTTPServer(("127.0.0.1", 8000), Preview) as server:
+        handler = partial(Preview, directory=OUT)
+        with HTTPServer(("127.0.0.1", 8000), handler) as server:
             print("Preview at http://127.0.0.1:8000", flush=True)
             server.serve_forever()

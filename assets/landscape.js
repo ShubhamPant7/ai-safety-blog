@@ -13,7 +13,7 @@ function draw(time) {
   ctx.arc(368, 136, 105, 0, Math.PI * 2)
   ctx.fill()
 
-  ctx.strokeStyle = '#254ed1'
+  ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--blue').trim()
   ctx.fillStyle = getComputedStyle(document.body).backgroundColor
   ctx.lineWidth = 1.45
   for (let row = 0; row < 55; row++) {
@@ -44,6 +44,7 @@ function start() {
     timer = setInterval(() => draw(performance.now()), 65)
   }
 }
+window.addEventListener('themechange', () => draw(motion.matches ? 0 : performance.now()))
 motion.addEventListener('change', start)
 document.addEventListener('visibilitychange', start)
 start()

@@ -1,4 +1,5 @@
 :root {
+  --muted: #525867;
   --paper: #faf9f3;
   --ink: #172238;
   --blue: #254ed1;
@@ -45,7 +46,7 @@ h1 { font: normal clamp(72px, 8.7vw, 118px)/.91 Georgia, serif; letter-spacing: 
 canvas { width: 52%; aspect-ratio: 1.55 }
 .label, time, small, footer {
   font: 13px/1.5 'Courier New', monospace;
-  color: #525867;
+  color: var(--muted);
 }
 .label {
   text-transform: uppercase;
@@ -65,7 +66,7 @@ canvas { width: 52%; aspect-ratio: 1.55 }
   border-bottom: 1px solid var(--rule);
 }
 h3 { font: normal clamp(24px, 2.35vw, 32px)/1.16 Georgia, serif; letter-spacing: -.035em }
-.row span { color: #525867; font-size: 14px }
+.row span { color: var(--muted); font-size: 14px }
 b { text-align: right; font: 24px Arial; transition: transform .25s }
 .row:hover b { transform: translate(3px,-3px) }
 footer { padding: 44px 0 }
@@ -74,6 +75,22 @@ article h1 { margin: 36px 0 20px; font-size: clamp(46px,6vw,80px); line-height: 
 article p { margin: 1.25em 0 }
 article a { text-decoration: underline; text-underline-offset: 4px }
 article > a { font: 15px Arial }
+@media (min-width: 761px) {
+  body:has(.hero) {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body:has(.hero) header { height: clamp(56px, 9vh, 86px) }
+  main:has(.hero) { display: flex; flex-direction: column }
+  .hero { flex: 1; padding: clamp(12px, 3vh, 60px) 0 }
+  .hero h1 { font-size: min(8.7vw, 13vh, 118px) }
+  .hero p { margin-top: min(3vh, 26px) }
+  .hero canvas { max-width: 62vh }
+  .row { padding-block: clamp(9px, 2.1vh, 26px) }
+  body:has(.hero) footer { padding-block: clamp(10px, 2.5vh, 44px) }
+}
 @media (max-width: 760px) {
   header { height: 70px }
   nav { gap: 15px; font-size: 14px }
@@ -88,4 +105,79 @@ article > a { font: 15px Arial }
   h3 { grid-area: 2 / 1 / 3 / 3 }
   b { grid-area: 2 / 3 }
   article { margin: 40px auto; font-size: 19px }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101625;
+  --ink: #f6f2e9;
+  --blue: #89a7ff;
+  --muted: #b5bed3;
+  --rule: #394259;
+}
+[data-theme="dark"] i::after { mix-blend-mode: normal }
+#theme {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-inline: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#theme:hover { color: var(--blue) }
+#theme span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 6px -4px currentColor;
+}
+[data-theme="dark"] #theme span {
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  box-shadow: 0 -10px 0 -5px, 0 10px 0 -5px, 10px 0 0 -5px, -10px 0 0 -5px,
+              7px 7px 0 -5px, -7px -7px 0 -5px, -7px 7px 0 -5px, 7px -7px 0 -5px;
+}
+.intro, .profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5%;
+  font: 20px/1.55 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.intro { margin: 64px 0; grid-template-columns: 40% 1fr }
+.intro h2 { font: normal 30px Georgia, serif; margin: 24px 0 10px; letter-spacing: -.04em }
+.intro p + p, .profiles p + p { margin-top: 1em }
+.profiles { margin: 32px 0; font-size: 19px }
+.profiles h3 { margin: 22px 0 12px; font-size: 36px }
+.profiles img, .placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.placeholder {
+  --disc: #ff7137;
+  --lines: var(--blue);
+  background:
+    repeating-linear-gradient(transparent 0 7px, var(--lines) 7px 9px) bottom / 100% 44% no-repeat,
+    linear-gradient(transparent 56%, var(--paper) 56%),
+    radial-gradient(circle at 50% 56%, var(--disc) 0 31%, transparent 31.2%),
+    color-mix(in srgb, var(--lines) 9%, var(--paper));
+}
+.profiles section + section .placeholder { --disc: var(--blue); --lines: #ff7137 }
+@media (max-width: 760px) {
+  .intro, .profiles { grid-template-columns: 1fr; gap: 32px }
+  .intro { margin: 40px 0 }
+  .profiles section { max-width: 600px; margin: auto }
+}
+@media (max-width: 390px) {
+  nav { gap: 10px; font-size: 13px }
+  .brand { font-size: 16px }
+  body { width: 92% }
 }

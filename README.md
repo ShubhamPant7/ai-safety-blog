@@ -29,4 +29,10 @@ Separate paragraphs, headings and lists with blank lines. The example shows the 
 - Edit about.md for your introduction and NAME and INTRO in build.py for the homepage.
 - Adjust colors and layout in assets/style.css and the animation in assets/landscape.js.
 - Commit the source files. The build regenerates dist/ and removes obsolete HTML there.
-- For static hosting use build command `python3 build.py` and publish directory `dist`. Share the Git repository with your coauthor once you have a remote.
+- For static hosting use build command `python3 build.py` and publish directory `dist`. Share the Git repository with Aditya once you have a remote.
+
+## About page
+
+Edit the shared introduction in `about.md`. Each profile has its own file in `authors/`. Put the name on the first line after `# ` and the bio below it.
+
+Add 600 × 400 pictures as `assets/shubham.jpg` and `assets/aditya.jpg`. JPEG, PNG and WebP also work with the corresponding lowercase extension. Use one picture per author. The site automatically replaces the illustrations with your pictures on the next build.
