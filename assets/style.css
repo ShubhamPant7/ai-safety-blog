@@ -38,12 +38,17 @@ i::after {
 }
 nav { gap: 32px; font-size: 15px }
 .active { text-decoration: underline; text-underline-offset: 7px }
-.hero { padding: 58px 0 64px }
-.hero div { width: 45% }
+body:has(.hero) { width: 100%; --content: min(88%, 1140px) }
+body:has(.hero) :is(header, footer, .label, .row), .hero div {
+  width: var(--content);
+  margin-inline: auto;
+}
+.hero { position: relative }
+
 h1, h3, p { margin: 0 }
 h1 { font: normal clamp(72px, 8.7vw, 118px)/.91 Georgia, serif; letter-spacing: -.065em }
 .hero p { max-width: 390px; margin-top: 26px; font: 21px/1.45 Georgia, serif }
-canvas { width: 52%; aspect-ratio: 1.55 }
+canvas { display: block; width: 100%; pointer-events: none }
 .label, time, small, footer {
   font: 13px/1.5 'Courier New', monospace;
   color: var(--muted);
@@ -84,23 +89,23 @@ article > a { font: 15px Arial }
   }
   body:has(.hero) header { height: clamp(56px, 9vh, 86px) }
   main:has(.hero) { display: flex; flex-direction: column }
-  .hero { flex: 1; padding: clamp(12px, 3vh, 60px) 0 }
-  .hero h1 { font-size: min(8.7vw, 13vh, 118px) }
-  .hero p { margin-top: min(3vh, 26px) }
-  .hero canvas { max-width: 62vh }
-  .row { padding-block: clamp(9px, 2.1vh, 26px) }
-  body:has(.hero) footer { padding-block: clamp(10px, 2.5vh, 44px) }
+  .hero { flex: 1; padding: 3vh 0 clamp(86px, 13vh, 160px) }
+  .hero div { padding-right: min(46%, 584px) }
+  .hero h1 { font-size: min(8.7vw, 12vh, 118px) }
+  .hero p { margin-top: min(2vh, 26px); font-size: clamp(17px, 2.45vh, 21px) }
+  .hero canvas { position: absolute; inset: 0; height: 100% }
+  .row { padding-block: clamp(9px, 1.9vh, 26px) }
+  body:has(.hero) footer { padding-block: clamp(10px, 2vh, 44px) }
 }
 @media (max-width: 760px) {
   header { height: 70px }
   nav { gap: 15px; font-size: 14px }
   .brand { font-size: 18px; gap: 8px }
   i, i::after { width: 18px; height: 18px }
-  .hero { display: block; padding: 38px 0 }
-  .hero div { width: 100% }
+  .hero { display: block; padding-top: 38px }
   h1 { font-size: min(18vw, 92px) }
   .hero p { font-size: 19px; margin-top: 18px }
-  canvas { display: block; width: 100%; max-width: 440px; margin: 15px auto 0 }
+  canvas { height: min(58vw, 310px); margin-top: 10px }
   .row { grid-template-columns: auto 1fr auto; gap: 10px 16px; padding: 20px 0 }
   h3 { grid-area: 2 / 1 / 3 / 3 }
   b { grid-area: 2 / 3 }
@@ -180,4 +185,5 @@ article > a { font: 15px Arial }
   nav { gap: 10px; font-size: 13px }
   .brand { font-size: 16px }
   body { width: 92% }
+  body:has(.hero) { --content: 92% }
 }
